@@ -1,0 +1,2 @@
+Logistic Regression  nested CV: AUC 0.729, accuracy 0.686   |   normal GridSearch: AUC 0.729
+LightGBM             nested CV: AUC 0.724, accuracy 0.682   |   normal GridSearch: AUC 0.727

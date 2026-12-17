@@ -1,0 +1,35 @@
+              films  share of hits  accuracy  FP (false hit)  FN (missed hit)
+budget group                                                                 
+very low        176          0.432     0.688              20               35
+low             161          0.435     0.646               8               49
+medium          162          0.327     0.691              10               40
+high            167          0.329     0.635              22               39
+very high       165          0.467     0.721              21               25 
+
+            films  share of hits  accuracy  FP (false hit)  FN (missed hit)
+sequel                                                                     
+not sequel    696          0.358     0.671              48              181
+sequel        135          0.607     0.704              33                7 
+
+           films  share of hits  accuracy  FP (false hit)  FN (missed hit)
+genre                                                                     
+animation     59          0.441     0.678               9               10
+drama        245          0.343     0.653              18               67
+horror        79          0.595     0.658              11               16
+other        448          0.388     0.692              43               95 
+
+Model was sure it is a hit, but it flopped:
+                               title     budget     revenue    p
+                    Che (2008 film) 58000000.0  42800000.0 0.94
+The Girl in the Spider's Web (film) 43000000.0  35200000.0 0.91
+           Doctor Sleep (2019 film) 50000000.0  72400000.0 0.90
+                  Madame Web (film) 80000000.0 100500000.0 0.87
+  The Lego Movie 2: The Second Part 99000000.0 199600000.0 0.87
+
+Model was sure it is a flop, but it was a hit:
+                             title     budget     revenue    p
+                 Lucy (2014 film) 40000000.0 469000000.0 0.07
+                  Spring Breakers  5000000.0  31700000.0 0.08
+                         I, Tonya 11000000.0  53900000.0 0.08
+        The Beekeeper (2024 film) 40000000.0 162600000.0 0.11
+The Men Who Stare at Goats (film) 24000000.0  69100000.0 0.11

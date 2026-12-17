@@ -1,0 +1,5 @@
+Logistic Regression  best CV AUC 0.729   best settings {'logisticregression__C': 0.03}
+Random Forest        best CV AUC 0.711   best settings {'max_depth': 8, 'min_samples_leaf': 3}
+Gradient Boosting    best CV AUC 0.711   best settings {'learning_rate': 0.05, 'max_depth': 2, 'n_estimators': 200}
+
+Final model: Logistic Regression

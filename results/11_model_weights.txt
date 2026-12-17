@@ -1,0 +1,15 @@
+is_sequel            0.473
+studio_prior_n       0.428
+runtime              0.294
+genre_animation      0.230
+studio_hit_rate      0.186
+genre_horror         0.172
+director_hit_rate    0.148
+is_holiday           0.130
+cast_hit_rate        0.126
+genre_romance        0.123
+month               -0.113
+genre_drama         -0.142
+release_year        -0.179
+covid_period        -0.322
+log_budget          -0.470

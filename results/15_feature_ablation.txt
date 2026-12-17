@@ -1,0 +1,23 @@
+All 57 features: ROC AUC 0.730
+
+                                           features  AUC drop without it
+group                                                                   
+money and date                                    9               0.0346
+type of film (sequel, book…)                      6               0.0220
+genre                                            19               0.0151
+history (director, studio, cast)                  7               0.0149
+NEW: release info (festival, gap, dates)          4               0.0042
+NEW: team (producers, writers, crew)              7               0.0019
+production (studios, countries, language)         4               0.0004
+competition (films released same week)            1              -0.0004
+
+Duplicates (correlation > 0.7):
+  log_budget — budget_per_minute: +0.99
+  log_budget — budget_vs_year: +0.99
+  cast_max_prior_n — cast_prior_n: +0.97
+  budget_per_minute — budget_vs_year: +0.99
+  premiere_gap — n_release_dates: +0.77
+
+Most useful single features: {'is_sequel': 0.0213, 'covid_period': 0.0081, 'studio_prior_n': 0.0075, 'genre_animation': 0.0065, 'runtime': 0.005, 'n_release_dates': 0.0045, 'studio_hit_rate': 0.0036, 'genre_horror': 0.003}
+Removed for the improved set (20): duplicates, the production and competition groups, and features with ~zero contribution:
+['budget_per_minute', 'budget_vs_year', 'cast_prior_n', 'director_prior_n', 'n_companies', 'n_countries', 'is_english', 'major_studio', 'competitors', 'is_remake', 'genre_comedy', 'genre_biographical', 'genre_mystery', 'genre_documentary', 'genre_musical', 'genre_fantasy', 'festival_premiere', 'n_stars', 'dop_prior_n', 'editor_prior_n']

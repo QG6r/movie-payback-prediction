@@ -1,0 +1,6 @@
+Logistic Regression, 15 runs, baseline accuracy 0.602
+                             features  accuracy  ± acc  ROC AUC  PR AUC  Brier
+feature set                                                                   
+Part 1 core set                    30     0.679  0.012    0.727   0.642  0.203
+all 57 candidates                  57     0.684  0.014    0.730   0.645  0.201
+improved set (core + 7 new)        37     0.686  0.015    0.733   0.647  0.201

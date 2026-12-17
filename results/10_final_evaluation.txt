@@ -1,0 +1,12 @@
+Test accuracy 0.675 (baseline 0.602) | ROC AUC 0.702
+
+              precision    recall  f1-score   support
+
+     not hit      0.685     0.852     0.759       500
+         hit      0.646     0.408     0.500       331
+
+    accuracy                          0.675       831
+   macro avg      0.665     0.630     0.630       831
+weighted avg      0.669     0.675     0.656       831
+
+Time-based test (train before 2023 → test 2023–2026, 439 films): accuracy 0.706 (baseline 0.633), ROC AUC 0.770

@@ -1,0 +1,2 @@
+Train: 3322 films | Test: 831 films | share of hits: 0.398
+Baseline accuracy (always 'not hit'): 0.602

@@ -1,0 +1,5 @@
+                                             accuracy  ± acc  ROC AUC  PR AUC  Brier
+only films released at least … days earlier                                         
+0                                               0.686  0.015    0.733   0.647  0.201
+180                                             0.686  0.015    0.732   0.646  0.201
+365                                             0.686  0.015    0.731   0.646  0.201

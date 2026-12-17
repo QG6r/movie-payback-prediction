@@ -1,0 +1,4 @@
+data/processed/films_features.csv: (4153, 66)
+web/model.json: 37 features, 11 example films
+Random test: {'accuracy': 0.6763, 'roc_auc': 0.7106, 'precision': 0.6384, 'recall': 0.432, 'f1': 0.5153, 'baseline': 0.6017, 'n': 831}
+Future test: {'accuracy': 0.7175, 'roc_auc': 0.767, 'precision': 0.6178, 'recall': 0.6025, 'f1': 0.6101, 'baseline': 0.6333, 'n': 439}

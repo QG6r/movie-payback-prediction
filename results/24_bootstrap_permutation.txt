@@ -1,0 +1,4 @@
+random test (831 films)            accuracy 0.676 [0.646–0.709]   ROC AUC 0.711 [0.677–0.744]   baseline 0.602
+future test 2023–2026 (439 films)  accuracy 0.718 [0.674–0.759]   ROC AUC 0.767 [0.719–0.810]   baseline 0.633
+
+Permutation test: real AUC 0.735 vs shuffled labels 0.499 ± 0.012, p-value = 0.005

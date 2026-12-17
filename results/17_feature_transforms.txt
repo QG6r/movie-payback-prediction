@@ -1,0 +1,7 @@
+ROC AUC:
+                          LogReg    KNN    SVM
+StandardScaler (current)   0.733  0.670  0.718
+MinMax → 0–1               0.711  0.657  0.713
+Yeo-Johnson (like log)     0.727  0.668  0.710
+Ranks → 0–1 (Quantile)     0.718  0.652  0.717
+Standard + sigmoid → 0–1   0.711  0.668  0.718

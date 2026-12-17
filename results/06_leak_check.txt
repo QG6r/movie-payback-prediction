@@ -1,0 +1,6 @@
+Naive definition:   885 'sequels'
+Correct definition: 674 sequels
+First films wrongly marked as sequels: 236 (share of hits among them: 0.63)
+Examples: ['The Boss Baby', 'Race to Witch Mountain', 'Bad News Bears', 'The Chronicles of Narnia: The Lion, the Witch and the Wardrobe', 'The Meg', 'Pitch Black (film)', 'Jarhead (film)', 'Atlantis: The Lost Empire']
+Accuracy with the leaky 'sequel': 0.695
+Accuracy with the correct 'sequel': 0.680

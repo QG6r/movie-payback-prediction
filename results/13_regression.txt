@@ -1,0 +1,5 @@
+                      R²  typical error (×)
+model                                      
+Gradient Boosting  0.601              2.037
+Linear Regression  0.577              2.105
+Random Forest      0.570              2.088
