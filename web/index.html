@@ -217,10 +217,16 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 
 <section class="band w"><div class="wrap">
 <h2>Check a real film</h2>
-<p class="sub">Search the 831 films the model never saw during training and compare its prediction with what actually happened. It is right on about two out of three.</p>
-<div class="search">
+<p class="sub">While learning, the model was shown 4 out of 5 films. The other <b>831 films were kept aside</b> as an exam it never saw — only those can be checked here, so the comparison is fair. It is right on about two out of three.</p>
+<div class="qs" style="margin-bottom:14px" role="group" aria-label="Pick a test film">
+<button type="button" class="btn pri" data-pick="any">🎲 Random film</button>
+<button type="button" class="btn" data-pick="right">Random film it got right</button>
+<button type="button" class="btn" data-pick="wrong">Random film it got wrong</button>
+</div>
+<p class="tip">Or try a well-known one: <span id="famous"></span></p>
+<div class="search" style="margin-top:12px">
 <label class="sr" for="q">Search a film</label>
-<input id="q" type="search" placeholder="Type a title, e.g. Shrek, Lucy, Avatar…" autocomplete="off">
+<input id="q" type="search" placeholder="Search by title, or click here to browse all 831…" autocomplete="off">
 <ul class="list" id="q-list" role="listbox" aria-label="Matching films"></ul>
 </div>
 <div class="film card panel" id="film" hidden></div>
@@ -495,11 +501,21 @@ let tt; function toast(t) { const el = $('toast'); el.textContent = t; el.classL
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '');
 TEST.forEach(f => f.n = norm(f.t));
 function search(q) {
-  const n = norm(q).trim(); if (n.length < 2) { $('q-list').innerHTML = ''; return; }
-  const hits = TEST.filter(f => f.n.includes(n)).sort((a, b) => (b.n.startsWith(n) - a.n.startsWith(n)) || a.t.localeCompare(b.t)).slice(0, 12);
+  const n = norm(q).trim();
+  const hits = n.length < 1 ? TEST : TEST.filter(f => f.n.includes(n)).sort((a, b) => (b.n.startsWith(n) - a.n.startsWith(n)) || a.t.localeCompare(b.t)).slice(0, 30);
   $('q-list').innerHTML = hits.length ? hits.map(f => `<li><button data-film="${TEST.indexOf(f)}"><span>${esc(f.t)}</span><span class="mut">${f.y}</span></button></li>`).join('') : '<li class="mut" style="padding:10px 12px">Not in the test set. Only the 831 films held out from training can be checked here.</li>';
 }
 $('q').addEventListener('input', e => search(e.target.value));
+$('q').addEventListener('focus', e => search(e.target.value));
+document.addEventListener('click', e => { if (!e.target.closest('.search')) $('q-list').innerHTML = ''; });
+document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.pick, ok = f => (f.p >= 0.5) === (f.h === 1);
+  const pool = TEST.filter(f => k === 'any' || (k === 'right') === ok(f));
+  showFilm(pool[Math.floor(Math.random() * pool.length)]);
+}));
+const FAMOUS = [...TEST].sort((a, b) => b.r - a.r).slice(0, 6);
+$('famous').innerHTML = FAMOUS.map((f, i) => `<button type="button" class="x" style="font-size:14px;color:var(--acc)" data-fam="${i}">${esc(f.t)}</button>`).join(' · ');
+$('famous').addEventListener('click', e => { const b = e.target.closest('[data-fam]'); if (b) showFilm(FAMOUS[+b.dataset.fam]); });
 $('q-list').addEventListener('click', e => { const b = e.target.closest('[data-film]'); if (!b) return; showFilm(TEST[+b.dataset.film]); $('q-list').innerHTML = ''; });
 function showFilm(f) {
   const ratio = f.r / f.b, ok = (f.p >= 0.5) === (f.h === 1);
