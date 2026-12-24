@@ -12,7 +12,7 @@ confidence intervals, a permutation test and leak checks.
 | **Supervisor** | **Varazdat Avetisyan** |
 | **Course** | Machine Learning, Université française en Arménie (UFAR), December 2026 |
 | **Main notebook** | [`notebooks/Movie_Payback_Prediction.ipynb`](notebooks/Movie_Payback_Prediction.ipynb) |
-| **Interactive demo** | [`web/index.html`](web/index.html): pick a scenario and get the prediction, its metrics and a step-by-step explanation |
+| **Interactive demo** | [movie-payback-prediction.vercel.app](https://movie-payback-prediction.vercel.app) ([`web/index.html`](web/index.html)): describe a film, see its chance to pay back, why, and how to raise it |
 
 ---
 
@@ -292,7 +292,8 @@ movie-payback-prediction/
 ├── results/                      ← printed output of every step (.txt) and key tables (.csv)
 └── web/
     ├── index.html                ← interactive demo (self-contained, open in a browser)
-    └── model.json                ← final model: features, scaler, weights, metrics, examples
+    ├── model.json                ← final model: features, scaler, weights, metrics, examples
+    └── films.json                ← the 831 test films (inputs and outcomes) for the real-film search
 ```
 
 ---
@@ -319,15 +320,21 @@ Results are reproducible: every split and model uses a fixed `random_state`.
 
 ## 14. Interactive demo
 
-Open [`web/index.html`](web/index.html) in any browser; it needs no server and no installation. To publish it, enable
-**GitHub Pages** (Settings → Pages → Branch `main`, folder `/root`) and open `https://qg6r.github.io/movie-payback-prediction/web/`.
+Live version: **https://movie-payback-prediction.vercel.app** (deployed from the `web/` folder on every push).
+[`web/index.html`](web/index.html) also works offline: open it in any browser, no server needed.
 
-What it shows:
-- **Scenario buttons.** Hypothetical films (a superhero sequel, a low-budget horror film, a festival drama …) and real films from the test set.
-- For each scenario: the **probability of a hit**, the verdict, how confident the model is, and a **step-by-step explanation**:
-  inputs → features → standardisation → weighted sum (which features pushed up or down) → sigmoid → threshold.
-- **Build your own** film with sliders.
-- **Model metrics** and **project charts**: cleaning funnel, model comparison, time windows, confidence.
+What it does:
+- **Describe a film** in plain terms: budget slider, release month and year, sequel, source material, genres, distributor,
+  director's and cast's track record, running time and release plan. Six examples fill the form, and every input the model
+  uses is visible and editable. Choices such as “Major studio” are translated into the typical feature values of such films.
+- **Result**: chance to pay back, a plain verdict, and how reliable the model is at that confidence level, measured on the
+  real test films (e.g. “among 140 test films where it was 80–90% sure, it was right 80% of the time”).
+- **Why this result**: each factor's effect in percentage points, compared with an average film.
+- **How to raise the chance**: the model tries simple changes (month, budget, runtime, cast, director, release plan) and lists
+  the three that help most, with a one-click “Try it”.
+- **Compare** up to three saved versions side by side, **copy a link** that reopens the exact film, and **reset**.
+- **Check a real film**: search the 831 test films and compare the prediction with what actually happened.
+- **For specialists**: metrics on the random and 2023–2026 test sets, confusion matrix and the formula.
 
 The browser computes the prediction from the real trained model (`web/model.json`). Nothing in it is mocked.
 

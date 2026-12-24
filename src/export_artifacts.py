@@ -6,6 +6,7 @@ best (final Logistic Regression, C chosen by GridSearchCV), tr_idx / te_idx (the
 p_te (test probabilities), p_future (2023–2026 probabilities), algo_table, tw and results.
 """
 import json
+import re
 from sklearn.metrics import confusion_matrix
 
 # 1. Final feature table (one row per film)
@@ -91,3 +92,14 @@ json.dump(model, open("web/model.json", "w"), indent=1)
 print("web/model.json:", len(feats), "features,", len(examples), "example films")
 print("Random test:", model["metrics"]["random_test"])
 print("Future test:", model["metrics"]["future_2023_2026"])
+
+# Test-set films for the "check a real film" search in the web demo
+films = []
+for i, p in zip(te_idx, p_te):
+    r = df.iloc[i]
+    films.append({"t": re.sub(r" \((\d{4} )?(American )?film\)$", "", r["title"]), "y": int(r["release_year"]),
+                  "b": float(r["budget"]), "r": float(r["revenue"]), "h": int(r["hit"]),
+                  "x": [round(float(v), 4) for v in X_best.iloc[i].values]})
+films.sort(key=lambda f: f["t"].lower())
+json.dump(films, open("web/films.json", "w"), separators=(",", ":"))
+print("web/films.json:", len(films), "test films")
